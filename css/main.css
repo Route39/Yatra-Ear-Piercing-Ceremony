@@ -1,0 +1,1341 @@
+/* =========================================================
+   Ear Piercing Ceremony — 3D 2-Page Flip Book Stylesheet
+   ========================================================= */
+
+:root {
+  --panel-w: min(480px, 42vw, calc(88vh * 0.6207));
+  --panel-h: calc(var(--panel-w) / 0.6207);
+  --paper-bg: #fdfbf7;
+  --ink-primary: #333333;
+  --ink-muted: #7a7369;
+  --accent-red: #d64b4b;
+  --accent-terracotta: #c25337;
+  --accent-gold: #b8893a;
+  --border-gold: #e5d8c0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Lato', sans-serif;
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e6dac8;
+  background-image: url('../assets/images/bg-wood.png');
+  background-repeat: repeat;
+  background-size: 520px 520px;
+  background-position: center center;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--accent-terracotta);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* =========================================================
+   Mobile Navigation (< 992px only)
+   ========================================================= */
+.mobile-nav {
+  display: none;
+}
+
+/* =========================================================
+   3D 2-Page Book Stage & Containers
+   ========================================================= */
+.main-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.rm-container {
+  width: var(--panel-w);
+  height: var(--panel-h);
+  position: relative;
+  perspective: 2000px;
+  z-index: 10;
+}
+
+.rm-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translateX(0);
+  transition: transform 0.72s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+.rm-cover,
+.rm-right-page {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+}
+
+/* Z-layer separation prevents mid-flip z-fighting */
+.rm-cover {
+  z-index: 20;
+  transform-origin: 0% 50%;
+  transform: translateZ(2px) rotateY(0deg);
+  transition: transform 0.72s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+.rm-right-page {
+  z-index: 10;
+  transform: translateZ(0px);
+}
+
+/* Open state: Wrapper shifts +50% so [-W, +W] 2-page spread centers on screen */
+.rm-container.rm-open .rm-wrapper {
+  transform: translateX(50%);
+}
+
+.rm-container.rm-open .rm-cover {
+  transform: translateZ(2px) rotateY(-180deg);
+}
+
+/* Book Faces */
+.rm-front,
+.rm-back,
+.rm-inner {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--paper-bg);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.24), 0 1px 5px rgba(0, 0, 0, 0.14);
+}
+
+.rm-front {
+  transform: translateZ(0.5px);
+}
+
+.rm-back {
+  transform: rotateY(180deg) translateZ(0.5px);
+}
+
+/* Pointer events management */
+.rm-cover .rm-back,
+.rm-right-page {
+  pointer-events: none;
+}
+
+.rm-container.rm-open .rm-cover .rm-front {
+  pointer-events: none;
+}
+
+.rm-container.rm-open .rm-cover .rm-back,
+.rm-container.rm-open .rm-right-page {
+  pointer-events: auto;
+}
+
+/* Center Book-Spine Gutter Shadows */
+.rm-crease-left,
+.rm-crease-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.rm-crease-left {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.16),
+    rgba(0, 0, 0, 0.05) 45%,
+    transparent
+  );
+}
+
+.rm-crease-right {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.16),
+    rgba(0, 0, 0, 0.05) 45%,
+    transparent
+  );
+}
+
+/* Scrollable Page Body */
+.rm-content {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+}
+
+.rm-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.rm-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rm-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 3px;
+}
+
+/* =========================================================
+   Clean Closed Cover (Portrait Artwork + Red OPEN Ribbon)
+   ========================================================= */
+.cover {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: visible;
+  background-color: #7c181d;
+}
+
+.cover-image-box {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cover-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.cover-vignette {
+  display: none;
+}
+
+/* Red Swallowtail Overhanging OPEN Ribbon */
+.ribbon-open {
+  position: absolute;
+  top: 50%;
+  right: -10px;
+  margin-top: -22px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px 0 22px;
+  background: var(--accent-red);
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.35);
+  transition: right 0.22s ease, filter 0.2s ease;
+  cursor: pointer;
+}
+
+.ribbon-open::before,
+.ribbon-open::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.ribbon-open::before {
+  top: 4px;
+}
+
+.ribbon-open::after {
+  bottom: 4px;
+}
+
+.ribbon-notch {
+  position: absolute;
+  left: -14px;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-top: 22px solid var(--accent-red);
+  border-bottom: 22px solid var(--accent-red);
+  border-left: 14px solid transparent;
+}
+
+.ribbon-fold {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid #7d1f1f;
+  border-right: 10px solid transparent;
+}
+
+.ribbon-open strong {
+  font-family: 'Lato', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.6px;
+  color: #811919;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.ribbon-open:hover {
+  right: -14px;
+  filter: brightness(1.04);
+}
+
+/* =========================================================
+   Decorative Double-Hairline Inner Page Frame
+   ========================================================= */
+.invite-frame {
+  min-height: 100%;
+  padding: 22px 24px 26px;
+  border: 1px solid var(--border-gold);
+  outline: 1px solid rgba(184, 137, 58, 0.22);
+  outline-offset: -6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auspicious-emblem {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+/* Shared Panel Header Badges */
+.panel-header {
+  position: relative;
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.panel-header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px solid var(--border-gold);
+  z-index: 1;
+}
+
+.panel-header h2 {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  display: inline-block;
+}
+
+.panel-header h2 span {
+  display: inline-block;
+  padding: 5px 15px;
+  background: #333333;
+  color: #ffffff;
+  font-family: 'Arvo', serif;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 0.6px;
+  border-radius: 4px;
+}
+
+.section-box-title {
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.section-box-title span {
+  display: inline-block;
+  padding: 5px 15px;
+  border: 1px dashed #d4c4a8;
+  font-family: 'Lato', sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #333333;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   Left Open Page — INVITATION
+   ========================================================= */
+.auspicious-note {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.ceremony-script-title {
+  margin: 0 0 14px;
+  text-align: center;
+  font-family: 'Sacramento', cursive;
+  font-weight: 400;
+  font-size: clamp(34px, 3.3vw, 44px);
+  line-height: 1.1;
+  color: var(--accent-terracotta);
+}
+
+.invite-lead {
+  margin: 0 auto 20px;
+  max-width: 380px;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #4a453e;
+}
+
+.honoree-box {
+  margin: 0 0 24px;
+  padding: 18px 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-gold);
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.honoree-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: var(--accent-gold);
+}
+
+.honoree-name {
+  margin: 0 0 6px;
+  font-family: 'Arvo', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2f2a25;
+}
+
+.honoree-parents {
+  margin: 0;
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.invite-section {
+  margin-bottom: 20px;
+}
+
+.invite-section:last-child {
+  margin-bottom: 0;
+}
+
+.blessing-copy {
+  margin: 0 auto;
+  max-width: 360px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: #5a534a;
+}
+
+/* =========================================================
+   Right Open Page — CEREMONY SCHEDULE, VENUE & RSVP
+   ========================================================= */
+.rm-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 40;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(226, 188, 114, 0.85);
+  background: rgba(74, 34, 20, 0.72);
+  color: #fff8eb;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 1px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rm-close:hover {
+  background: var(--accent-red);
+  border-color: #ffffff;
+  transform: scale(1.06);
+}
+
+/* =========================================================
+   Right Open Page — Yatra Layered Animated Invitation
+   ========================================================= */
+.rm-content.panel-details {
+  padding: 0;
+  overflow: hidden;
+  background-color: #faf6ec;
+}
+
+.yatra-page-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #faf6ec;
+  user-select: none;
+}
+
+.yatra-layer {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+  display: block;
+}
+
+.yatra-layer-bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Depth 1 (z-2): 6 Separate Individually Animated Banana Leaves */
+.yatra-leaves-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.10s;
+}
+
+.yatra-leaf {
+  position: absolute;
+  transform-origin: 4% 50%;
+  will-change: transform;
+  transform: rotate(var(--rot, 0deg));
+  animation: leafBreeze var(--dur, 6s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.yatra-leaf.is-right {
+  transform-origin: 96% 50%;
+}
+
+.yatra-leaf img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+  filter: drop-shadow(0 4px 6px rgba(65, 80, 30, 0.14));
+}
+
+.yatra-leaf.is-right img {
+  transform: scaleX(-1);
+}
+
+.leaf-l1 {
+  top: -4%;
+  left: -3%;
+  width: 34%;
+}
+
+.leaf-l2 {
+  top: 6%;
+  left: -3%;
+  width: 40%;
+}
+
+.leaf-l3 {
+  top: 12%;
+  left: -7%;
+  width: 35%;
+}
+
+.leaf-r1 {
+  top: -4%;
+  right: -3%;
+  width: 34%;
+}
+
+.leaf-r2 {
+  top: 6%;
+  right: -3%;
+  width: 40%;
+}
+
+.leaf-r3 {
+  top: 12%;
+  right: -7%;
+  width: 35%;
+}
+
+/* Depth 2 (z-3): 4 Separate Individually Swinging Hanging Brass Oil Lamps */
+.yatra-lamps-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.lamp-drop {
+  position: absolute;
+  top: 0.9%;
+  left: var(--left, auto);
+  right: var(--right, auto);
+  width: var(--w, 11%);
+  transform-origin: top center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  animation: thoranaSwing var(--dur, 5.4s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.lamp-drop::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe699, #b98628);
+  box-shadow: 0 1px 2px rgba(90, 58, 12, 0.3);
+  margin-bottom: -2px;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.lamp-drop img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+  filter: drop-shadow(0 3px 5px rgba(95, 62, 18, 0.16));
+}
+
+.hanging-lamp-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: 118%;
+  aspect-ratio: 1.3;
+  border-radius: 50%;
+  transform: translate(-50%, 0);
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 224, 118, 0.45) 0%, rgba(255, 178, 56, 0.18) 48%, transparent 75%);
+  filter: blur(4px);
+  mix-blend-mode: screen;
+  animation: lampHaloGlow 2.8s ease-in-out infinite alternate;
+}
+
+.hanging-lamp-glow.is-short {
+  bottom: 13%;
+  width: 110%;
+}
+
+/* Depth 3 (z-4): Clean Individually Animated Top Thorana Arch */
+.yatra-thorana {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.6s ease 0.22s;
+}
+
+.thorana-drop {
+  position: absolute;
+  top: 0.95%;
+  left: var(--left, auto);
+  right: var(--right, auto);
+  width: var(--w, 4.6%);
+  transform-origin: top center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  animation: thoranaSwing var(--dur, 4.6s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.thorana-drop::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe699, #b98628);
+  box-shadow: 0 1px 2px rgba(90, 58, 12, 0.3);
+  margin-bottom: -1px;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.thorana-strand-el img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+  filter: drop-shadow(0 3px 4px rgba(100, 65, 35, 0.14));
+}
+
+.thorana-drop.is-right img {
+  transform: scaleX(-1);
+}
+
+.thorana-bud-el {
+  height: calc(var(--thread-h, 10%) + 3.8%);
+  justify-content: flex-end;
+}
+
+.thorana-thread {
+  width: 1.5px;
+  flex: 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    #d6a444 0 3px,
+    rgba(214, 164, 68, 0.25) 3px 5px
+  );
+}
+
+.thorana-bud-el img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(100, 65, 35, 0.14));
+}
+
+.yatra-temple-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+}
+
+/* Ornate Invitation Typography Block */
+.yatra-layer-text {
+  top: 13.5%;
+  left: 50%;
+  width: 55.5%;
+  height: auto;
+  z-index: 5;
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+  animation: yatraGoldGlow 5.0s ease-in-out 1.0s infinite alternate;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s,
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s;
+}
+
+/* Temple Gopuram & Standing Brass Lamp with Flickering Diya Flames */
+.yatra-temple-group {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36.5%;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.40s,
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.40s;
+}
+
+.yatra-diya-flame {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 0.72;
+  border-radius: 50% 50% 42% 42%;
+  transform: translate(-50%, -62%);
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    rgba(255, 255, 232, 0.95) 0%,
+    rgba(255, 214, 92, 0.78) 32%,
+    rgba(255, 145, 28, 0.42) 60%,
+    transparent 82%
+  );
+  filter: blur(2.2px);
+  mix-blend-mode: screen;
+  animation: yatraFlameFlicker 1.85s ease-in-out infinite alternate;
+}
+
+.flame-left {
+  left: 31.0%;
+  top: 66.2%;
+}
+
+.flame-right {
+  left: 55.1%;
+  top: 64.3%;
+  animation-duration: 2.2s;
+  animation-delay: -0.7s;
+}
+
+/* Crawling Baby Yatra */
+.yatra-layer-baby {
+  left: 30.0%;
+  bottom: 5.5%;
+  width: 52.5%;
+  height: auto;
+  z-index: 7;
+  opacity: 1;
+  transform-origin: bottom center;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: drop-shadow(0 8px 10px rgba(95, 65, 35, 0.18));
+  animation: yatraBabyBreathe 4.8s ease-in-out 1.15s infinite alternate;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.50s,
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.50s;
+}
+
+/* ALL Bottom Flowers & Kalash (Individually Animated) */
+.yatra-layer-lotus-left {
+  left: 0;
+  bottom: 0;
+  width: 38.87%;
+  height: auto;
+  z-index: 8;
+  opacity: 1;
+  transform-origin: bottom left;
+  transform: translate3d(0, 0, 0);
+  animation: yatraLotusLeft 5.2s ease-in-out 1.25s infinite alternate;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.58s,
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.58s;
+}
+
+.yatra-layer-petals-center {
+  left: 37.09%;
+  bottom: 0;
+  width: 42.43%;
+  height: auto;
+  z-index: 8;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.62s,
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.62s;
+}
+
+.yatra-layer-kalash-right {
+  right: 0;
+  bottom: 0;
+  width: 29.97%;
+  height: auto;
+  z-index: 8;
+  opacity: 1;
+  transform-origin: bottom right;
+  transform: translate3d(0, 0, 0);
+  animation: yatraLotusRight 5.8s ease-in-out 1.3s infinite alternate;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.66s,
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.66s;
+}
+
+/* Real Drifting Flower Petals Overlay */
+.yatra-petals-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  overflow: hidden;
+  container-type: size;
+}
+
+.yatra-petal {
+  position: absolute;
+  top: -8%;
+  left: var(--x, 50%);
+  width: var(--size, 20px);
+  height: auto;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 3px rgba(95, 50, 35, 0.14));
+  animation: yatraPetalFall var(--dur, 10s) linear var(--delay, 0s) infinite;
+}
+
+/* Celebratory staggered entrance when the book opens (no animation override while closed) */
+.rm-container:not(.rm-open) .yatra-leaves-layer,
+.rm-container:not(.rm-open) .yatra-lamps-layer,
+.rm-container:not(.rm-open) .yatra-thorana {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.rm-container:not(.rm-open) .yatra-leaf,
+.rm-container:not(.rm-open) .lamp-drop,
+.rm-container:not(.rm-open) .hanging-lamp-glow,
+.rm-container:not(.rm-open) .thorana-drop {
+  animation-play-state: paused;
+}
+
+.rm-container:not(.rm-open) .yatra-layer-text {
+  opacity: 0;
+  transform: translate3d(-50%, 16px, 0);
+  animation: none;
+  transition-delay: 0s;
+}
+
+.rm-container:not(.rm-open) .yatra-temple-group {
+  opacity: 0;
+  transform: translate3d(-18px, 14px, 0);
+  transition-delay: 0s;
+}
+
+.rm-container:not(.rm-open) .yatra-layer-baby {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.96);
+  animation: none;
+  transition-delay: 0s;
+}
+
+.rm-container:not(.rm-open) .yatra-layer-lotus-left {
+  opacity: 0;
+  transform: translate3d(-14px, 18px, 0);
+  animation: none;
+  transition-delay: 0s;
+}
+
+.rm-container:not(.rm-open) .yatra-layer-petals-center {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition-delay: 0s;
+}
+
+.rm-container:not(.rm-open) .yatra-layer-kalash-right {
+  opacity: 0;
+  transform: translate3d(14px, 18px, 0);
+  animation: none;
+  transition-delay: 0s;
+}
+
+.rm-container:not(.rm-open) .yatra-petal,
+.rm-container:not(.rm-open) .yatra-diya-flame {
+  animation-play-state: paused;
+}
+
+/* Lifelike Ambient Keyframes */
+@keyframes leafBreeze {
+  0% {
+    transform: rotate(calc(var(--rot, 0deg) - var(--amp, 2deg)));
+  }
+  100% {
+    transform: rotate(calc(var(--rot, 0deg) + var(--amp, 2deg)));
+  }
+}
+
+@keyframes lampHaloGlow {
+  0% {
+    opacity: 0.65;
+    transform: translate(-50%, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.08);
+  }
+}
+
+@keyframes thoranaSwing {
+  0% {
+    transform: rotate(calc(var(--amp, 2.8deg) * -1));
+  }
+  100% {
+    transform: rotate(var(--amp, 2.8deg));
+  }
+}
+
+@keyframes yatraGoldGlow {
+  0% {
+    filter: drop-shadow(0 2px 4px rgba(154, 108, 28, 0.08));
+  }
+  100% {
+    filter: drop-shadow(0 3px 10px rgba(196, 144, 42, 0.22));
+  }
+}
+
+@keyframes yatraFlameFlicker {
+  0% {
+    opacity: 0.78;
+    transform: translate(-50%, -62%) scale(0.95, 0.96);
+  }
+  40% {
+    opacity: 0.98;
+    transform: translate(-49%, -64%) scale(1.08, 1.12);
+  }
+  75% {
+    opacity: 0.84;
+    transform: translate(-51%, -61%) scale(0.98, 1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -65%) scale(1.06, 1.15);
+  }
+}
+
+@keyframes yatraBabyBreathe {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, -1px, 0) scale(1.012);
+  }
+}
+
+@keyframes yatraLotusLeft {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+  100% {
+    transform: rotate(-1.4deg);
+  }
+}
+
+@keyframes yatraLotusRight {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-1.2deg);
+  }
+  100% {
+    transform: rotate(1.1deg);
+  }
+}
+
+@keyframes yatraPetalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+  }
+  10% {
+    opacity: var(--alpha, 0.88);
+  }
+  35% {
+    transform: translate3d(calc(var(--drift, 20px) * 0.55), 36cqh, 0) rotate(calc(var(--rot, 240deg) * 0.35)) scale(0.96);
+  }
+  65% {
+    transform: translate3d(calc(var(--drift, 20px) * -0.35), 70cqh, 0) rotate(calc(var(--rot, 240deg) * 0.7)) scale(1);
+  }
+  88% {
+    opacity: var(--alpha, 0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--drift, 20px) * 0.6), 114cqh, 0) rotate(var(--rot, 240deg)) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yatra-leaf,
+  .lamp-drop,
+  .hanging-lamp-glow,
+  .thorana-drop,
+  .yatra-layer-text,
+  .yatra-layer-baby,
+  .yatra-layer-lotus-left,
+  .yatra-layer-kalash-right,
+  .yatra-diya-flame {
+    animation: none;
+  }
+
+  .yatra-petals-layer {
+    display: none;
+  }
+
+  .yatra-leaves-layer,
+  .yatra-lamps-layer,
+  .yatra-thorana,
+  .yatra-layer-text,
+  .yatra-temple-group,
+  .yatra-layer-baby,
+  .yatra-layer-lotus-left,
+  .yatra-layer-petals-center,
+  .yatra-layer-kalash-right {
+    transition: none;
+  }
+}
+
+/* Schedule List */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.schedule-time {
+  flex: 0 0 92px;
+  min-width: 92px;
+  white-space: nowrap;
+  padding: 7px 8px;
+  background: #ffffff;
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+  text-align: center;
+  font-family: 'Tulpen One', cursive;
+  font-size: 27px;
+  line-height: 1;
+  color: var(--accent-terracotta);
+}
+
+.schedule-body h4 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.schedule-body p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* Date & Venue Card */
+.venue-card {
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-gold);
+  text-align: center;
+}
+
+.venue-date {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.venue-name {
+  margin: 0 0 4px;
+  font-family: 'Arvo', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.venue-address {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #5e574e;
+}
+
+/* RSVP Footer */
+.rsvp-footer {
+  text-align: center;
+}
+
+.signature-name {
+  margin: 0 0 4px;
+  font-family: 'Sacramento', cursive;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.1;
+  color: #333333;
+}
+
+.rsvp-phone {
+  margin: 0 0 3px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-terracotta);
+}
+
+.rsvp-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   Responsive Tablet & Mobile Layout (< 992px)
+   ========================================================= */
+@media (max-width: 991px) {
+  body {
+    overflow: auto;
+    display: block;
+    padding: 56px 14px 36px;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .mobile-nav {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    padding: 10px 12px;
+    background: rgba(25, 28, 32, 0.94);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  .mobile-tab {
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #cccccc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+  }
+
+  .mobile-tab.active {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    color: #ffffff;
+  }
+
+  .main-stage {
+    height: auto;
+    display: block;
+  }
+
+  .rm-container {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    margin: 0 auto;
+    perspective: none;
+    --panel-w: 500px;
+  }
+
+  .rm-wrapper {
+    transform-style: flat;
+    transform: none !important;
+  }
+
+  .rm-cover,
+  .rm-right-page {
+    position: static;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
+
+  .rm-front,
+  .rm-back,
+  .rm-inner {
+    position: static;
+    transform: none !important;
+    backface-visibility: visible;
+    display: none;
+    height: auto;
+  }
+
+  .rm-container[data-mobile-panel="cover"] .rm-cover .rm-front,
+  .rm-container[data-mobile-panel="invitation"] .rm-cover .rm-back,
+  .rm-container[data-mobile-panel="details"] .rm-right-page .rm-inner {
+    display: block;
+  }
+
+  .cover {
+    aspect-ratio: 576 / 928;
+  }
+
+  .rm-content {
+    overflow: visible;
+    height: auto;
+    padding: 16px;
+  }
+
+  .rm-content.panel-details {
+    aspect-ratio: 576 / 928;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .rm-container:not(.rm-open) .yatra-leaves-layer,
+  .rm-container:not(.rm-open) .yatra-lamps-layer,
+  .rm-container:not(.rm-open) .yatra-thorana,
+  .rm-container:not(.rm-open) .yatra-temple-group,
+  .rm-container:not(.rm-open) .yatra-layer-lotus-left,
+  .rm-container:not(.rm-open) .yatra-layer-petals-center,
+  .rm-container:not(.rm-open) .yatra-layer-kalash-right {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .rm-container:not(.rm-open) .yatra-layer-text {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  .rm-container:not(.rm-open) .yatra-layer-baby {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .rm-container:not(.rm-open) .yatra-layer-lotus-left {
+    animation: yatraLotusLeft 5.2s ease-in-out infinite alternate;
+  }
+
+  .rm-container:not(.rm-open) .yatra-layer-kalash-right {
+    animation: yatraLotusRight 5.8s ease-in-out infinite alternate;
+  }
+
+  .rm-container:not(.rm-open) .yatra-leaf,
+  .rm-container:not(.rm-open) .lamp-drop,
+  .rm-container:not(.rm-open) .hanging-lamp-glow,
+  .rm-container:not(.rm-open) .thorana-drop,
+  .rm-container:not(.rm-open) .yatra-petal,
+  .rm-container:not(.rm-open) .yatra-diya-flame {
+    animation-play-state: running;
+  }
+
+  .rm-crease-left,
+  .rm-crease-right,
+  .rm-close {
+    display: none;
+  }
+}
