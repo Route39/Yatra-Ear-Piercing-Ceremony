@@ -1435,6 +1435,34 @@ button {
   animation: refFood 5.4s ease-in-out -2s infinite alternate;
 }
 
+/* One-by-one Banana Leaf Food Plating Animation */
+.food-leaf-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.food-leaf-base {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.food-item {
+  position: absolute;
+  height: auto;
+  display: block;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--fd, 1s),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--fd, 1s);
+}
+
+.rm-container:not(.rm-open) .food-item {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scale(0.84);
+  transition-delay: 0s;
+}
+
 .rm-container:not(.rm-open) .amb {
   animation-play-state: paused;
 }
