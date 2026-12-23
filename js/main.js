@@ -4,23 +4,8 @@
 (function () {
   let rmContainer;
 
-  function isMobileView() {
-    return window.innerWidth < 992;
-  }
-
-  function setMobilePanel(panelName) {
-    if (!rmContainer) return;
-    rmContainer.setAttribute('data-mobile-panel', panelName);
-    document.querySelectorAll('.mobile-tab').forEach((tab) => {
-      tab.classList.toggle('active', tab.dataset.panel === panelName);
-    });
-  }
-
   function openBook(targetHash) {
     if (!rmContainer) return;
-    if (isMobileView()) {
-      setMobilePanel(targetHash === '#/details' ? 'details' : 'invitation');
-    }
     rmContainer.classList.add('rm-open');
     if (targetHash && window.location.hash !== targetHash) {
       history.replaceState(null, '', targetHash);
@@ -30,9 +15,6 @@
   function closeBook() {
     if (!rmContainer) return;
     rmContainer.classList.remove('rm-open');
-    if (isMobileView()) {
-      setMobilePanel('cover');
-    }
     if (window.location.hash) {
       history.replaceState(null, '', '#');
     }
@@ -40,7 +22,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     rmContainer = document.getElementById('rm-container');
-    setMobilePanel('cover');
 
     document.querySelectorAll('.rm-button-open').forEach((btn) => {
       btn.addEventListener('click', (event) => {
@@ -53,12 +34,6 @@
       btn.addEventListener('click', (event) => {
         event.preventDefault();
         closeBook();
-      });
-    });
-
-    document.querySelectorAll('.mobile-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        setMobilePanel(tab.dataset.panel);
       });
     });
 

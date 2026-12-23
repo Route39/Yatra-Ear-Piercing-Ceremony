@@ -1194,149 +1194,43 @@ button {
 }
 
 /* =========================================================
-   Responsive Tablet & Mobile Layout (< 992px)
+   Responsive Tablet & Mobile 3D Book Sizing (< 992px)
    ========================================================= */
 @media (max-width: 991px) {
-  body {
-    overflow: auto;
-    display: block;
-    padding: 56px 14px 36px;
-    height: auto;
-    min-height: 100vh;
+  :root {
+    --panel-w: min(440px, 46vw, calc(86vh * 0.6207));
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --panel-w: min(360px, 46vw, calc(84vh * 0.6207));
   }
 
-  .mobile-nav {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 90;
-    padding: 10px 12px;
-    background: rgba(25, 28, 32, 0.94);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  .ribbon-open {
+    height: 32px;
+    margin-top: -16px;
+    padding: 0 10px 0 15px;
+    right: -7px;
   }
 
-  .mobile-tab {
-    padding: 7px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: transparent;
-    color: #cccccc;
+  .ribbon-notch {
+    left: -10px;
+    border-top-width: 16px;
+    border-bottom-width: 16px;
+    border-left-width: 10px;
+  }
+
+  .ribbon-open strong {
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    cursor: pointer;
   }
 
-  .mobile-tab.active {
-    background: var(--accent-red);
-    border-color: var(--accent-red);
-    color: #ffffff;
-  }
-
-  .main-stage {
-    height: auto;
-    display: block;
-  }
-
-  .rm-container {
-    width: 100%;
-    max-width: 520px;
-    height: auto;
-    margin: 0 auto;
-    perspective: none;
-    --panel-w: 500px;
-  }
-
-  .rm-wrapper {
-    transform-style: flat;
-    transform: none !important;
-  }
-
-  .rm-cover,
-  .rm-right-page {
-    position: static;
-    transform: none !important;
-    transition: none !important;
-    pointer-events: auto !important;
-  }
-
-  .rm-front,
-  .rm-back,
-  .rm-inner {
-    position: static;
-    transform: none !important;
-    backface-visibility: visible;
-    display: none;
-    height: auto;
-  }
-
-  .rm-container[data-mobile-panel="cover"] .rm-cover .rm-front,
-  .rm-container[data-mobile-panel="invitation"] .rm-cover .rm-back,
-  .rm-container[data-mobile-panel="details"] .rm-right-page .rm-inner {
-    display: block;
-  }
-
-  .cover {
-    aspect-ratio: 576 / 928;
-  }
-
-  .rm-content {
-    overflow: visible;
-    height: auto;
-    padding: 16px;
-  }
-
-  .rm-content.panel-details {
-    aspect-ratio: 576 / 928;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .rm-container:not(.rm-open) .yatra-leaves-layer,
-  .rm-container:not(.rm-open) .yatra-lamps-layer,
-  .rm-container:not(.rm-open) .yatra-thorana,
-  .rm-container:not(.rm-open) .yatra-temple-group,
-  .rm-container:not(.rm-open) .yatra-layer-lotus-left,
-  .rm-container:not(.rm-open) .yatra-layer-petals-center,
-  .rm-container:not(.rm-open) .yatra-layer-kalash-right {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-
-  .rm-container:not(.rm-open) .yatra-layer-text {
-    opacity: 1;
-    transform: translate3d(-50%, 0, 0);
-  }
-
-  .rm-container:not(.rm-open) .yatra-layer-baby {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  .rm-container:not(.rm-open) .yatra-layer-lotus-left {
-    animation: yatraLotusLeft 5.2s ease-in-out infinite alternate;
-  }
-
-  .rm-container:not(.rm-open) .yatra-layer-kalash-right {
-    animation: yatraLotusRight 5.8s ease-in-out infinite alternate;
-  }
-
-  .rm-container:not(.rm-open) .yatra-leaf,
-  .rm-container:not(.rm-open) .lamp-drop,
-  .rm-container:not(.rm-open) .hanging-lamp-glow,
-  .rm-container:not(.rm-open) .thorana-drop,
-  .rm-container:not(.rm-open) .yatra-petal,
-  .rm-container:not(.rm-open) .yatra-diya-flame {
-    animation-play-state: running;
-  }
-
-  .rm-crease-left,
-  .rm-crease-right,
   .rm-close {
-    display: none;
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
   }
 }
 
@@ -1513,21 +1407,4 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .amb { animation: none; }
   .rf { transition: none; }
-}
-
-@media (max-width: 991px) {
-  .rm-content.panel-invitation {
-    aspect-ratio: 576 / 928;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .rm-container:not(.rm-open) .rf {
-    opacity: 1;
-    transform: none;
-  }
-
-  .rm-container:not(.rm-open) .amb {
-    animation-play-state: running;
-  }
 }
