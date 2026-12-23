@@ -1451,16 +1451,29 @@ button {
   position: absolute;
   height: auto;
   display: block;
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--fd, 1s),
-              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--fd, 1s);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: foodPlateLoop 6.5s cubic-bezier(0.22, 1, 0.36, 1) var(--fd, 0.9s) infinite;
 }
 
 .rm-container:not(.rm-open) .food-item {
+  animation: none;
   opacity: 0;
-  transform: translate3d(0, -18px, 0) scale(0.84);
-  transition-delay: 0s;
+}
+
+@keyframes foodPlateLoop {
+  0%, 4% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(0.84);
+  }
+  14%, 68% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  80%, 100% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(0.9);
+  }
 }
 
 .rm-container:not(.rm-open) .amb {
