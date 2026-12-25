@@ -5,6 +5,7 @@
   let rmContainer;
   let bgMusic;
   let musicToggle;
+  let userPaused = false;
 
   function updateMusicUI() {
     if (!musicToggle || !bgMusic) return;
@@ -14,11 +15,13 @@
   }
 
   function playMusic() {
-    if (!bgMusic) return;
+    if (!bgMusic || userPaused) return;
     bgMusic.muted = false;
     const p = bgMusic.play();
     if (p && typeof p.then === 'function') {
-      p.then(updateMusicUI).catch(() => {});
+      p.then(updateMusicUI).catch(() => {
+        updateMusicUI();
+      });
     } else {
       updateMusicUI();
     }
@@ -27,8 +30,10 @@
   function toggleMusic() {
     if (!bgMusic) return;
     if (bgMusic.paused) {
+      userPaused = false;
       playMusic();
     } else {
+      userPaused = true;
       bgMusic.pause();
       updateMusicUI();
     }
@@ -40,7 +45,7 @@
     if (targetHash && window.location.hash !== targetHash) {
       history.replaceState(null, '', targetHash);
     }
-    playMusic();
+    if (!userPaused) playMusic();
   }
 
   function closeBook() {
@@ -59,6 +64,24 @@
     if (musicToggle) {
       musicToggle.addEventListener('click', toggleMusic);
     }
+
+    // Attempt immediate autoplay on page load
+    playMusic();
+
+    // Fallback: if browser blocks unmuted autoplay before gesture, start on first tap/click/key
+    const unlockAudio = () => {
+      if (bgMusic && bgMusic.paused && !userPaused) {
+        playMusic();
+      }
+      if (bgMusic && !bgMusic.paused) {
+        document.removeEventListener('pointerdown', unlockAudio);
+        document.removeEventListener('touchstart', unlockAudio);
+        document.removeEventListener('keydown', unlockAudio);
+      }
+    };
+    document.addEventListener('pointerdown', unlockAudio, { passive: true });
+    document.addEventListener('touchstart', unlockAudio, { passive: true });
+    document.addEventListener('keydown', unlockAudio, { passive: true });
 
     document.querySelectorAll('.rm-button-open').forEach((btn) => {
       btn.addEventListener('click', (event) => {
