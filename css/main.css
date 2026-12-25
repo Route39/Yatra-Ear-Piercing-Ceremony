@@ -1379,21 +1379,67 @@ button {
   display: flex;
   align-items: center;
   gap: 2.2cqw;
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 1.2cqw 1.8cqw;
+  border-radius: 2cqw;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.rf-qr-row:hover {
+  background: rgba(255, 250, 236, 0.55);
+}
+
+.rf-qr-row:active .rf-qr-box {
+  transform: scale(0.96);
 }
 
 .rf-qr-box {
+  position: relative;
+  overflow: hidden;
   width: 15.5cqw;
   padding: 0.85cqw;
   background: #ffffff;
-  border: 1px solid rgba(184, 137, 58, 0.6);
+  border: 1px solid rgba(184, 137, 58, 0.65);
   border-radius: 1.1cqw;
   box-shadow: 0 3px 10px rgba(95, 65, 35, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .rf-qr-box img {
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* Blinking Glassy Overlay over QR Code */
+.rf-qr-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 244, 214, 0.28) 45%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  animation: qrGlassBlink 2.2s ease-in-out infinite;
+}
+
+@keyframes qrGlassBlink {
+  0%, 100% {
+    opacity: 0.12;
+    box-shadow: inset 0 0 0 rgba(255, 255, 255, 0);
+  }
+  50% {
+    opacity: 0.78;
+    box-shadow: inset 0 0 10px rgba(255, 224, 140, 0.55);
+  }
 }
 
 .rf-qr-label {
@@ -1451,21 +1497,67 @@ button {
   display: flex;
   align-items: center;
   gap: 2.2cqw;
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 1.2cqw 1.8cqw;
+  border-radius: 2cqw;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.rf-qr-row:hover {
+  background: rgba(255, 250, 236, 0.55);
+}
+
+.rf-qr-row:active .rf-qr-box {
+  transform: scale(0.96);
 }
 
 .rf-qr-box {
+  position: relative;
+  overflow: hidden;
   width: 15.5cqw;
   padding: 0.85cqw;
   background: #ffffff;
-  border: 1px solid rgba(184, 137, 58, 0.6);
+  border: 1px solid rgba(184, 137, 58, 0.65);
   border-radius: 1.1cqw;
   box-shadow: 0 3px 10px rgba(95, 65, 35, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .rf-qr-box img {
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* Blinking Glassy Overlay over QR Code */
+.rf-qr-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 244, 214, 0.28) 45%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  animation: qrGlassBlink 2.2s ease-in-out infinite;
+}
+
+@keyframes qrGlassBlink {
+  0%, 100% {
+    opacity: 0.12;
+    box-shadow: inset 0 0 0 rgba(255, 255, 255, 0);
+  }
+  50% {
+    opacity: 0.78;
+    box-shadow: inset 0 0 10px rgba(255, 224, 140, 0.55);
+  }
 }
 
 .rf-qr-label {
