@@ -1452,12 +1452,6 @@ button {
   white-space: nowrap;
 }
 
-.rf-qr-cta {
-  color: #9e2a2b;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 .rf-qr { transform: translate3d(0, 14px, 0) scale(0.92); }
 
 .rf.is-centered {
@@ -1574,12 +1568,6 @@ button {
   color: #4b2514;
   text-align: left;
   white-space: nowrap;
-}
-
-.rf-qr-cta {
-  color: #9e2a2b;
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 .rf-qr {
