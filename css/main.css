@@ -1417,3 +1417,42 @@ button {
   .amb { animation: none; }
   .rf { transition: none; }
 }
+
+/* =========================================================
+   Floating Ceremony Music Toggle
+   ========================================================= */
+.music-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 95;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(232, 185, 72, 0.9);
+  background: rgba(111, 20, 25, 0.88);
+  color: #fff8eb;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(4px);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.07);
+  background: var(--accent-red);
+}
+
+.music-toggle.is-playing {
+  animation: musicPulse 2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(232, 185, 72, 0.45); }
+  50% { box-shadow: 0 3px 12px rgba(0, 0, 0, 0.32), 0 0 0 8px rgba(232, 185, 72, 0); }
+}

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Sacramento&family=Tulpen+One&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/main.css?v=12" />
+  <link rel="stylesheet" href="css/main.css?v=13" />
 </head>
 <body>
 
@@ -224,6 +224,11 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=2"></script>
+  <audio id="bg-music" src="assets/audio/ceremony-music.aac?v=1" loop preload="auto"></audio>
+  <button type="button" id="music-toggle" class="music-toggle" aria-label="Toggle Ceremony Music" title="Play / Mute Music">
+    <span class="music-icon" aria-hidden="true">&#9835;</span>
+  </button>
+
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
