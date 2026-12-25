@@ -1296,7 +1296,23 @@ button {
 .rm-container:not(.rm-open) .rf-gopuram { transform: translate3d(30px, 14px, 0); }
 .rm-container:not(.rm-open) .rf-kolam { transform: translate3d(0, -12px, 0); }
 .rm-container:not(.rm-open) .rf-food { transform: translate3d(0, 40px, 0); }
-.rm-container:not(.rm-open) .rf-qr { transform: translate3d(0, 14px, 0) scale(0.92); }
+.rm-container:not(.rm-open) .rf.is-centered {
+  transform: translate3d(-50%, 0, 0);
+}
+
+.rm-container:not(.rm-open) .rf.is-centered {
+  transform: translate3d(-50%, 14px, 0);
+}
+
+.rf-qr { transform: translate3d(0, 14px, 0) scale(0.92); }
+
+.rf.is-centered {
+  transform: translate3d(-50%, 0, 0);
+}
+
+.rm-container:not(.rm-open) .rf.is-centered {
+  transform: translate3d(-50%, 14px, 0);
+}
 
 .rf-qr {
   padding: 5px;
